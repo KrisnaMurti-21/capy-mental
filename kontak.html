@@ -12,8 +12,10 @@
       * {
         box-sizing: border-box;
       }
+
       body {
         margin: 0;
+        padding-bottom: 100px;
         font-family: "Paytone One", sans-serif;
         color: #6b4d2f;
         background: linear-gradient(
@@ -24,12 +26,13 @@
           #e4dfbf
         );
       }
+
       img {
         max-width: 100%;
         height: auto;
       }
 
-      /* atas */
+      /* hero */
       .hero {
         display: block;
         width: 100%;
@@ -37,16 +40,14 @@
         margin: 0 auto;
       }
 
-      /* Animasi bintang berjalan dari kanan ke kiri */
+      /* bintang berjalan */
       .bintang {
         position: relative;
         height: 10vw;
-        margin-top: 0;
         overflow: hidden;
         background: #c4c5ae;
       }
 
-      /* Lapisan gambar bintang */
       .bintang::before {
         content: "";
         position: absolute;
@@ -54,62 +55,56 @@
         left: 0;
         width: 200%;
         height: 100%;
-
         background-image: url("gambar/bintang.png");
         background-repeat: repeat-x;
         background-position: left center;
         background-size: auto 100%;
-
         animation: bintangBerjalan 30s linear infinite;
       }
 
-      /* Gerakan bintang */
       @keyframes bintangBerjalan {
         from {
           transform: translateX(0);
         }
-
         to {
           transform: translateX(-50%);
         }
       }
 
-      /* Penyesuaian tampilan HP */
-      @media (max-width: 700px) {
-        .bintang {
-          height: 15vw;
-        }
-      }
-
-      /* kartu */
-      main {
+      /* isi halaman */
+      .isi {
         max-width: 1100px;
         margin: 0 auto;
         padding: 50px 20px;
       }
+
       .kartu {
         margin-bottom: 40px;
         padding: 30px;
         background: #fdf3e6;
         border-radius: 80px;
-        box-shadow: 0 6px 12px #0004;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
       }
+
       .dua {
         display: flex;
         flex-wrap: wrap;
         gap: 40px;
       }
+
       .dua .kartu {
         flex: 1;
         min-width: 280px;
         position: relative;
         padding-bottom: 130px;
       }
+
       .dua p {
         margin: 15px 0 0;
         font-size: 22px;
         line-height: 1.4;
       }
+
       .dua .peta {
         position: absolute;
         right: 25px;
@@ -126,20 +121,24 @@
         margin-top: 25px;
         text-align: center;
       }
-      .member div {
+
+      .member .anggota {
         width: 200px;
       }
+
       .foto {
         width: 200px;
         height: 200px;
         margin-bottom: 15px;
         background: #adafb4;
       }
+
       .member b {
         display: block;
         font-size: 22px;
         font-weight: normal;
       }
+
       .member span {
         font-family: "Pavanam", sans-serif;
         font-size: 16px;
@@ -155,6 +154,7 @@
         justify-content: space-between;
         gap: 20px;
       }
+
       .kontak form {
         flex: 1;
         min-width: 260px;
@@ -163,6 +163,7 @@
         gap: 15px;
         max-width: 520px;
       }
+
       .kontak input,
       .kontak textarea {
         width: 100%;
@@ -173,135 +174,78 @@
         font-family: "Pavanam", sans-serif;
         font-size: 18px;
       }
+
       .kontak textarea {
         height: 120px;
         resize: none;
       }
 
-      /* menu bawah */
-      footer {
+      /* navbar bawah */
+      .navbar {
+        position: fixed;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 700px;
         display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px 40px;
-        margin: 30px auto 50px;
-        padding: 30px 40px;
-        max-width: 900px;
-        background: #8e9e7e;
-        border-radius: 60px;
-      }
-      footer a {
-        color: #effae4;
-        font-size: 18px;
-        text-decoration: none;
+        padding: 10px;
+        background: #fffaf0;
+        border: 1px solid #ccd1c0;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        z-index: 10;
       }
 
-      /* HP */
+      .navbar a {
+        flex: 1;
+        text-align: center;
+        padding: 6px 0;
+        border-radius: 12px;
+        color: #7b8065;
+        text-decoration: none;
+        font-family: Arial, sans-serif;
+        font-size: 15px;
+        font-weight: bold;
+      }
+
+      .navbar a span {
+        display: block;
+        font-size: 11px;
+        font-weight: normal;
+      }
+
+      .navbar a.active {
+        background: #8e9e7e;
+        color: #fffaf0;
+      }
+
+      /* buat HP */
       @media (max-width: 700px) {
+        .bintang {
+          height: 15vw;
+        }
+
         .kartu {
           padding: 20px;
           border-radius: 40px;
         }
+
         .dua p {
           font-size: 18px;
         }
-        .member div,
+
+        .member .anggota,
         .foto {
           width: 130px;
         }
+
         .foto {
           height: 130px;
         }
-        footer {
-          margin: 20px;
-        }
-      }
-    </style>
 
-    <style>
-      /* Navigasi bawah bersama untuk seluruh halaman Capy Haven */
-      body {
-        padding-bottom: 104px !important;
-      }
-      #capy-bottom-nav {
-        position: fixed !important;
-        left: 50% !important;
-        bottom: max(12px, env(safe-area-inset-bottom)) !important;
-        transform: translateX(-50%) !important;
-        z-index: 999999 !important;
-        width: min(760px, calc(100% - 24px)) !important;
-        min-height: 72px;
-        display: grid !important;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        align-items: center;
-        gap: 2px;
-        padding: 8px 10px;
-        background: rgba(255, 250, 239, 0.96);
-        border: 1px solid rgba(142, 158, 126, 0.45);
-        border-radius: 24px;
-        box-shadow: 0 5px 24px rgba(68, 57, 42, 0.22);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        font-family: "Pavanam", "Paytone One", Arial, sans-serif;
-      }
-      #capy-bottom-nav a {
-        min-width: 0;
-        min-height: 54px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 3px;
-        padding: 5px 2px;
-        border-radius: 16px;
-        color: #7b8065;
-        text-decoration: none !important;
-        font-size: 11px;
-        line-height: 1.1;
-        font-weight: 700;
-        white-space: nowrap;
-        transition:
-          background 0.18s ease,
-          color 0.18s ease,
-          transform 0.18s ease;
-      }
-      #capy-bottom-nav a:hover {
-        background: #f1e6d3;
-        transform: translateY(-2px);
-      }
-      #capy-bottom-nav a.active {
-        color: #fffaf0;
-        background: #8e9e7e;
-        box-shadow: 0 3px 8px rgba(68, 57, 42, 0.16);
-      }
-      #capy-bottom-nav .nav-icon {
-        display: block;
-        font-family: Arial, sans-serif;
-        font-size: 21px;
-        line-height: 1;
-      }
-      body > nav:not(#capy-bottom-nav),
-      body > footer {
-        display: none !important;
-      }
-      @media (max-width: 520px) {
-        body {
-          padding-bottom: 96px !important;
-        }
-        #capy-bottom-nav {
-          width: calc(100% - 16px) !important;
-          bottom: max(8px, env(safe-area-inset-bottom)) !important;
-          min-height: 66px;
-          padding: 6px 5px;
-          border-radius: 20px;
-        }
-        #capy-bottom-nav a {
-          min-height: 52px;
-          font-size: 9px;
-          gap: 4px;
-        }
-        #capy-bottom-nav .nav-icon {
-          font-size: 19px;
+        .navbar a {
+          font-size: 12px;
         }
       }
     </style>
@@ -314,72 +258,58 @@
     />
     <div class="bintang"></div>
 
-    <main>
-      <section class="kartu">
+    <div class="isi">
+      <div class="kartu">
         <img
           src="gambar/k-member.png"
           alt="Our Member - Meet the amazing people behind"
-          style="width: min(100%, 800px)"
+          style="width: 800px; max-width: 100%"
         />
         <div class="member">
-          <div>
+          <div class="anggota">
             <div class="foto"></div>
             <b>Jasmine Zahran</b>
-            <span
-              ><a
-                href="/cdn-cgi/l/email-protection"
-                class="__cf_email__"
-                data-cfemail="d2e0e2eae5e58db8b3a1bfbbbcb792a1bfb3a1a6b7b1b7e3fcbbb6"
-                >[email&#160;protected]</a
-              ></span
-            >
+            <span>20877_jasmine@smastece1.id</span>
           </div>
-          <div>
+          <div class="anggota">
             <div class="foto"></div>
             <b>Andrea Renata</b>
-            <span
-              ><a
-                href="/cdn-cgi/l/email-protection"
-                class="__cf_email__"
-                data-cfemail="d2e0e3e2e5e28db3bcb6a0b7b392a1bfb3a1a6b7b1b7e3fcbbb6"
-                >[email&#160;protected]</a
-              ></span
-            >
+            <span>21070_andrea@smastece1.id</span>
           </div>
-          <div>
+          <div class="anggota">
             <div class="foto"></div>
             <b>bella...</b>
           </div>
         </div>
-      </section>
+      </div>
 
       <div class="dua">
-        <section class="kartu">
+        <div class="kartu">
           <img
             src="gambar/k-alamat.png"
             alt="Our Address"
-            style="width: min(100%, 360px)"
+            style="width: 360px; max-width: 100%"
           />
           <p>Jl. Sabirin No. 1 &amp; 3, Kotabaru, Gondokusuman, Yogyakarta.</p>
           <img class="peta" src="gambar/k-peta-alamat.png" alt="" />
-        </section>
-        <section class="kartu">
+        </div>
+        <div class="kartu">
           <img
             src="gambar/k-sekolah.png"
             alt="Our School"
-            style="width: min(100%, 360px)"
+            style="width: 360px; max-width: 100%"
           />
           <p>SMA Stella Duce 1<br />Yogyakarta</p>
           <img class="peta" src="gambar/k-peta-sekolah.png" alt="" />
-        </section>
+        </div>
       </div>
 
-      <section class="kartu kontak">
+      <div class="kartu kontak">
         <div style="flex: 1; min-width: 260px">
           <img
             src="gambar/k-kontak.png"
             alt="Contact Us"
-            style="width: min(100%, 300px); margin-bottom: 20px"
+            style="width: 300px; max-width: 100%; margin-bottom: 20px"
           />
           <form>
             <input type="text" placeholder="Nama" />
@@ -392,62 +322,16 @@
           alt="Capy membawa surat"
           style="width: 200px"
         />
-      </section>
-    </main>
+      </div>
+    </div>
 
-    <footer>
-      <a href="index.html">HOME</a>
-      <a href="chat.html">CHAT WITH CAPY</a>
-      <a href="index.html#interact">INTERACT HUB</a>
-      <a href="kontak.html">CONTACT</a>
-    </footer>
-
-    <nav id="capy-bottom-nav" aria-label="Navigasi utama">
-      <a href="index.html#home" data-page="home"
-        ><span class="nav-icon">⌂</span><span>Home</span></a
-      >
-      <a href="akademik.html" data-page="akademik"
-        ><span class="nav-icon">✎</span><span>Akademik</span></a
-      >
-      <a href="artikel.html" data-page="artikel"
-        ><span class="nav-icon">▤</span><span>Artikel</span></a
-      >
-      <a href="chat.html" data-page="chat"
-        ><span class="nav-icon">♡</span><span>Chat</span></a
-      >
-      <a href="hub.html" data-page="hub"
-        ><span class="nav-icon">✿</span><span>Hub</span></a
-      >
-      <a href="kontak.html" data-page="contact"
-        ><span class="nav-icon">✉</span><span>Contact</span></a
-      >
-    </nav>
-
-    <script
-      data-cfasync="false"
-      src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"
-    ></script>
-    <script>
-      (() => {
-        const file = (
-          location.pathname.split("/").pop() || "index.html"
-        ).toLowerCase();
-        let page = "home";
-        if (file === "akademik.html") page = "akademik";
-        else if (file === "artikel.html") page = "artikel";
-        else if (file === "chat.html") page = "chat";
-        else if (file === "hub.html" || file.startsWith("interactivehub"))
-          page = "hub";
-        else if (file === "kontak.html" || file === "contact.html")
-          page = "contact";
-        const active = document.querySelector(
-          '#capy-bottom-nav [data-page="' + page + '"]',
-        );
-        if (active) {
-          active.classList.add("active");
-          active.setAttribute("aria-current", "page");
-        }
-      })();
-    </script>
+    <div class="navbar">
+      <a href="index.html#home">⌂<span>Home</span></a>
+      <a href="akademik.html">✎<span>Akademik</span></a>
+      <a href="artikel.html">▤<span>Artikel</span></a>
+      <a href="chat.html">♡<span>Chat</span></a>
+      <a href="hub.html">✿<span>Hub</span></a>
+      <a href="kontak.html" class="active">✉<span>Contact</span></a>
+    </div>
   </body>
 </html>

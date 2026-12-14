@@ -1,122 +1,41 @@
 <!doctype html>
-<html>
+<html lang="id">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920" />
+    <title>Interactive Hub - Capy Haven</title>
     <style>
-      html,
-      body {
-        margin: 0;
-        min-height: 100%;
-        min-width: 100%;
-        padding: 0;
-      }
-
-      body {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        width: 100vw;
-        min-height: 100vh;
-      }
-
       * {
         box-sizing: border-box;
       }
 
-      .text-node {
-        background-clip: text !important;
-        -webkit-background-clip: text !important;
+      body {
+        margin: 0;
+        padding-bottom: 100px;
+        background: #ebe4c7;
       }
 
-      /* IMG_4757 */
-      .i-m-g4757-104eab03ace8 {
-        position: absolute;
-        left: 1564px;
-        top: 2715px;
-        width: 261px;
-        height: 292px;
-        background: url(gambar/interactive-01.png) no-repeat center center /
-          cover;
-      }
-
-      /* IMG_4727 */
-      .i-m-g4727-1003d98318e3 {
-        position: absolute;
-        left: 1257px;
-        top: 1871px;
-        width: 529px;
-        height: 420px;
-        background: url(gambar/interactive-02.png) no-repeat center center /
-          cover;
-      }
-
-      /* IMG_4726 */
-      .i-m-g4726-1003c7d19d2c {
-        position: absolute;
-        left: 1247px;
-        top: 1425px;
-        width: 541px;
-        height: 441px;
-        background: url(gambar/interactive-03.png) no-repeat center center /
-          cover;
-      }
-
-      /* IMG_4725 */
-      .i-m-g4725-1002ec73bc6d {
-        position: absolute;
-        left: 769px;
-        top: 1848px;
-        width: 521px;
-        height: 439px;
-        background: url(gambar/interactive-04.png) no-repeat center center /
-          cover;
-      }
-
-      /* IMG_4724 */
-      .i-m-g4724-1002dc0eb8af {
-        position: absolute;
-        left: 758px;
-        top: 1426px;
-        width: 549px;
-        height: 444px;
-        background: url(gambar/interactive-05.png) no-repeat center center /
-          cover;
-      }
-
-      /* IMG_4723 */
-      .i-m-g4723-1001e279ab7f {
-        position: absolute;
-        left: 280px;
-        top: 1841px;
-        width: 473px;
-        height: 467px;
-        background: url(gambar/interactive-06.png) no-repeat center center /
-          cover;
-      }
-
-      /* IMG_4721 */
-      .i-m-g4721-10005a878ba8 {
-        position: absolute;
-        left: 226px;
-        top: 1415px;
-        width: 581px;
-        height: 451px;
-        background: url(gambar/interactive-07.png) no-repeat center center /
-          cover;
-      }
-
-      /* Pertanyaan */
-      .pertanyaan-0d3022e0f2e3 {
-        position: absolute;
-        left: 2px;
-        top: 2347px;
+      /* wadah utama biar desain tetap 1920px dan ke tengah */
+      .halaman {
+        position: relative;
         width: 1920px;
-        height: 769px;
-        background: url(gambar/interactive-08.jpg) no-repeat center center /
+        height: 3583px;
+        margin: 0 auto;
+        overflow: hidden;
+      }
+
+      /* gambar-gambar section */
+      .judul {
+        position: absolute;
+        left: 1px;
+        top: 0;
+        width: 1920px;
+        height: 1215px;
+        background: url(gambar/interactive-11.jpg) no-repeat center center /
           cover;
       }
 
-      /* Perasaan */
-      .perasaan-0d30082f5a8b {
+      .perasaan {
         position: absolute;
         left: 1px;
         top: 1188px;
@@ -126,10 +45,19 @@
           cover;
       }
 
-      /* Kata kata */
-      .kata-kata-0d2fe27637a3 {
+      .pertanyaan {
         position: absolute;
-        left: 0px;
+        left: 2px;
+        top: 2347px;
+        width: 1920px;
+        height: 769px;
+        background: url(gambar/interactive-08.jpg) no-repeat center center /
+          cover;
+      }
+
+      .kata-kata {
+        position: absolute;
+        left: 0;
         top: 3087px;
         width: 1920px;
         height: 496px;
@@ -137,172 +65,140 @@
           cover;
       }
 
-      /* Judul */
-      .judul-0d2fcecdbbe8 {
+      /* gambar-gambar mood */
+      .gambar-1 {
         position: absolute;
-        left: 1px;
-        top: 0px;
-        width: 1920px;
-        height: 1215px;
-        background: url(gambar/interactive-11.jpg) no-repeat center center /
+        left: 280px;
+        top: 1841px;
+        width: 473px;
+        height: 467px;
+        background: url(gambar/interactive-06.png) no-repeat center center /
           cover;
       }
-    </style>
 
-    <style>
-      /* Navigasi bawah bersama untuk seluruh halaman Capy Haven */
-      body {
-        padding-bottom: 104px !important;
+      .gambar-2 {
+        position: absolute;
+        left: 1257px;
+        top: 1871px;
+        width: 529px;
+        height: 420px;
+        background: url(gambar/interactive-02.png) no-repeat center center /
+          cover;
       }
-      #capy-bottom-nav {
-        position: fixed !important;
-        left: 50% !important;
-        bottom: max(12px, env(safe-area-inset-bottom)) !important;
-        transform: translateX(-50%) !important;
-        z-index: 999999 !important;
-        width: min(760px, calc(100% - 24px)) !important;
-        min-height: 72px;
-        display: grid !important;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        align-items: center;
-        gap: 2px;
-        padding: 8px 10px;
-        background: rgba(255, 250, 239, 0.96);
-        border: 1px solid rgba(142, 158, 126, 0.45);
-        border-radius: 24px;
-        box-shadow: 0 5px 24px rgba(68, 57, 42, 0.22);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        font-family: "Pavanam", "Paytone One", Arial, sans-serif;
+
+      .gambar-3 {
+        position: absolute;
+        left: 769px;
+        top: 1848px;
+        width: 521px;
+        height: 439px;
+        background: url(gambar/interactive-04.png) no-repeat center center /
+          cover;
       }
-      #capy-bottom-nav a {
-        min-width: 0;
-        min-height: 54px;
+
+      .gambar-4 {
+        position: absolute;
+        left: 226px;
+        top: 1415px;
+        width: 581px;
+        height: 451px;
+        background: url(gambar/interactive-07.png) no-repeat center center /
+          cover;
+      }
+
+      .gambar-5 {
+        position: absolute;
+        left: 1247px;
+        top: 1425px;
+        width: 541px;
+        height: 441px;
+        background: url(gambar/interactive-03.png) no-repeat center center /
+          cover;
+      }
+
+      .gambar-6 {
+        position: absolute;
+        left: 758px;
+        top: 1426px;
+        width: 549px;
+        height: 444px;
+        background: url(gambar/interactive-05.png) no-repeat center center /
+          cover;
+      }
+
+      .gambar-7 {
+        position: absolute;
+        left: 1564px;
+        top: 2715px;
+        width: 261px;
+        height: 292px;
+        background: url(gambar/interactive-01.png) no-repeat center center /
+          cover;
+      }
+
+      /* navbar bawah */
+      .navbar {
+        position: fixed;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 700px;
         display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 3px;
-        padding: 5px 2px;
-        border-radius: 16px;
+        padding: 10px;
+        background: #fffaf0;
+        border: 1px solid #ccd1c0;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        z-index: 10;
+      }
+
+      .navbar a {
+        flex: 1;
+        text-align: center;
+        padding: 6px 0;
+        border-radius: 12px;
         color: #7b8065;
-        text-decoration: none !important;
-        font-size: 11px;
-        line-height: 1.1;
-        font-weight: 700;
-        white-space: nowrap;
-        transition:
-          background 0.18s ease,
-          color 0.18s ease,
-          transform 0.18s ease;
-      }
-      #capy-bottom-nav a:hover {
-        background: #f1e6d3;
-        transform: translateY(-2px);
-      }
-      #capy-bottom-nav a.active {
-        color: #fffaf0;
-        background: #8e9e7e;
-        box-shadow: 0 3px 8px rgba(68, 57, 42, 0.16);
-      }
-      #capy-bottom-nav .nav-icon {
-        display: block;
+        text-decoration: none;
         font-family: Arial, sans-serif;
-        font-size: 21px;
-        line-height: 1;
+        font-size: 15px;
+        font-weight: bold;
       }
-      body > nav:not(#capy-bottom-nav),
-      body > footer {
-        display: none !important;
+
+      .navbar a span {
+        display: block;
+        font-size: 11px;
+        font-weight: normal;
       }
-      @media (max-width: 520px) {
-        body {
-          padding-bottom: 96px !important;
-        }
-        #capy-bottom-nav {
-          width: calc(100% - 16px) !important;
-          bottom: max(8px, env(safe-area-inset-bottom)) !important;
-          min-height: 66px;
-          padding: 6px 5px;
-          border-radius: 20px;
-        }
-        #capy-bottom-nav a {
-          min-height: 52px;
-          font-size: 9px;
-          gap: 4px;
-        }
-        #capy-bottom-nav .nav-icon {
-          font-size: 19px;
-        }
+
+      .navbar a.active {
+        background: #8e9e7e;
+        color: #fffaf0;
       }
     </style>
   </head>
   <body>
-    <!-- rect: IMG_4723 -->
-    <div class="shape rect i-m-g4723-1001e279ab7f"></div>
-    <!-- rect: IMG_4727 -->
-    <div class="shape rect i-m-g4727-1003d98318e3"></div>
-    <!-- rect: IMG_4725 -->
-    <div class="shape rect i-m-g4725-1002ec73bc6d"></div>
-    <!-- rect: Pertanyaan -->
-    <div class="shape rect pertanyaan-0d3022e0f2e3"></div>
-    <!-- rect: IMG_4721 -->
-    <div class="shape rect i-m-g4721-10005a878ba8"></div>
-    <!-- rect: Judul -->
-    <div class="shape rect judul-0d2fcecdbbe8"></div>
-    <!-- rect: Perasaan -->
-    <div class="shape rect perasaan-0d30082f5a8b"></div>
-    <!-- rect: IMG_4726 -->
-    <div class="shape rect i-m-g4726-1003c7d19d2c"></div>
-    <!-- rect: IMG_4724 -->
-    <div class="shape rect i-m-g4724-1002dc0eb8af"></div>
-    <!-- rect: Kata kata -->
-    <div class="shape rect kata-kata-0d2fe27637a3"></div>
-    <!-- rect: IMG_4757 -->
-    <div class="shape rect i-m-g4757-104eab03ace8"></div>
+    <div class="halaman">
+      <div class="gambar-1"></div>
+      <div class="gambar-2"></div>
+      <div class="gambar-3"></div>
+      <div class="pertanyaan"></div>
+      <div class="gambar-4"></div>
+      <div class="judul"></div>
+      <div class="perasaan"></div>
+      <div class="gambar-5"></div>
+      <div class="gambar-6"></div>
+      <div class="kata-kata"></div>
+      <div class="gambar-7"></div>
+    </div>
 
-    <nav id="capy-bottom-nav" aria-label="Navigasi utama">
-      <a href="index.html#home" data-page="home"
-        ><span class="nav-icon">⌂</span><span>Home</span></a
-      >
-      <a href="akademik.html" data-page="akademik"
-        ><span class="nav-icon">✎</span><span>Akademik</span></a
-      >
-      <a href="artikel.html" data-page="artikel"
-        ><span class="nav-icon">▤</span><span>Artikel</span></a
-      >
-      <a href="chat.html" data-page="chat"
-        ><span class="nav-icon">♡</span><span>Chat</span></a
-      >
-      <a href="hub.html" data-page="hub"
-        ><span class="nav-icon">✿</span><span>Hub</span></a
-      >
-      <a href="kontak.html" data-page="contact"
-        ><span class="nav-icon">✉</span><span>Contact</span></a
-      >
-    </nav>
-
-    <script>
-      (() => {
-        const file = (
-          location.pathname.split("/").pop() || "index.html"
-        ).toLowerCase();
-        let page = "home";
-        if (file === "akademik.html") page = "akademik";
-        else if (file === "artikel.html") page = "artikel";
-        else if (file === "chat.html") page = "chat";
-        else if (file === "hub.html" || file.startsWith("interactivehub"))
-          page = "hub";
-        else if (file === "kontak.html" || file === "contact.html")
-          page = "contact";
-        const active = document.querySelector(
-          '#capy-bottom-nav [data-page="' + page + '"]',
-        );
-        if (active) {
-          active.classList.add("active");
-          active.setAttribute("aria-current", "page");
-        }
-      })();
-    </script>
+    <div class="navbar">
+      <a href="index.html#home">⌂<span>Home</span></a>
+      <a href="akademik.html">✎<span>Akademik</span></a>
+      <a href="artikel.html">▤<span>Artikel</span></a>
+      <a href="chat.html">♡<span>Chat</span></a>
+      <a href="hub.html" class="active">✿<span>Hub</span></a>
+      <a href="kontak.html">✉<span>Contact</span></a>
+    </div>
   </body>
 </html>

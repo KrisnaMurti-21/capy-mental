@@ -12,18 +12,21 @@
       * {
         box-sizing: border-box;
       }
+
       body {
         margin: 0;
+        padding-bottom: 100px;
         background: #fbfbfb;
         font-family: "Pavanam", sans-serif;
         color: #000;
       }
+
       img {
         max-width: 100%;
         height: auto;
       }
 
-      /* bar atas */
+      /* header */
       header {
         display: flex;
         align-items: center;
@@ -31,9 +34,11 @@
         padding: 10px 5%;
         background: #dce5bc;
       }
+
       header .bintang {
         width: 60px;
       }
+
       header .logo {
         width: 220px;
       }
@@ -44,6 +49,7 @@
         margin: 40px auto;
         padding: 0 20px;
       }
+
       h1 {
         margin: 0 0 30px;
         padding: 25px 40px;
@@ -56,12 +62,14 @@
         font-weight: normal;
         text-align: center;
       }
+
       .artikel {
         padding: 40px;
         background: #fffafa;
         border: 6px solid #dce5bc;
         border-radius: 100px;
       }
+
       .artikel p {
         margin: 0 0 20px;
         font-size: 20px;
@@ -79,7 +87,9 @@
         padding-top: 25px;
         border-top: 4px dashed #b5bb88;
       }
-      .sumber .judul {
+
+      .sumber h2 {
+        margin: 0;
         padding: 10px 40px;
         background: #fffafa;
         border: 4px solid #ece2d9;
@@ -87,7 +97,9 @@
         color: #b5bb88;
         font-family: "Paytone One", sans-serif;
         font-size: 24px;
+        font-weight: normal;
       }
+
       .sumber ul {
         flex: 1;
         min-width: 240px;
@@ -97,9 +109,11 @@
         color: #c2a07c;
         font-size: 20px;
       }
+
       .sumber li {
         margin-bottom: 12px;
       }
+
       .sumber b {
         font-family: "Paytone One", sans-serif;
         font-weight: normal;
@@ -117,6 +131,7 @@
         background: #8e9e7e;
         border-radius: 60px;
       }
+
       footer a {
         color: #effae4;
         font-family: "Paytone One", sans-serif;
@@ -124,115 +139,74 @@
         text-decoration: none;
       }
 
-      /* HP */
+      /* navigasi bawah */
+      .navbar {
+        position: fixed;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 700px;
+        display: flex;
+        padding: 10px;
+        background: #fffaf0;
+        border: 1px solid #ccd1c0;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .navbar a {
+        flex: 1;
+        text-align: center;
+        padding: 6px 0;
+        border-radius: 12px;
+        color: #7b8065;
+        text-decoration: none;
+        font-family: Arial, sans-serif;
+        font-size: 16px;
+        font-weight: bold;
+      }
+
+      .navbar a span {
+        display: block;
+        font-size: 11px;
+        font-weight: normal;
+      }
+
+      .navbar a.active {
+        background: #8e9e7e;
+        color: #fffaf0;
+      }
+
+      /* buat HP */
       @media (max-width: 700px) {
         header .logo {
           width: 150px;
         }
+
         header .bintang {
           width: 40px;
         }
+
         h1 {
           font-size: 24px;
           padding: 18px 20px;
           border-width: 5px;
           border-radius: 50px;
         }
+
         .artikel {
           padding: 25px 20px;
           border-radius: 40px;
         }
+
         .artikel p {
           font-size: 17px;
           text-align: left;
         }
-      }
-    </style>
 
-    <style>
-      /* Navigasi bawah bersama untuk seluruh halaman Capy Haven */
-      body {
-        padding-bottom: 104px !important;
-      }
-      #capy-bottom-nav {
-        position: fixed !important;
-        left: 50% !important;
-        bottom: max(12px, env(safe-area-inset-bottom)) !important;
-        transform: translateX(-50%) !important;
-        z-index: 999999 !important;
-        width: min(760px, calc(100% - 24px)) !important;
-        min-height: 72px;
-        display: grid !important;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        align-items: center;
-        gap: 2px;
-        padding: 8px 10px;
-        background: rgba(255, 250, 239, 0.96);
-        border: 1px solid rgba(142, 158, 126, 0.45);
-        border-radius: 24px;
-        box-shadow: 0 5px 24px rgba(68, 57, 42, 0.22);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        font-family: "Pavanam", "Paytone One", Arial, sans-serif;
-      }
-      #capy-bottom-nav a {
-        min-width: 0;
-        min-height: 54px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 3px;
-        padding: 5px 2px;
-        border-radius: 16px;
-        color: #7b8065;
-        text-decoration: none !important;
-        font-size: 11px;
-        line-height: 1.1;
-        font-weight: 700;
-        white-space: nowrap;
-        transition:
-          background 0.18s ease,
-          color 0.18s ease,
-          transform 0.18s ease;
-      }
-      #capy-bottom-nav a:hover {
-        background: #f1e6d3;
-        transform: translateY(-2px);
-      }
-      #capy-bottom-nav a.active {
-        color: #fffaf0;
-        background: #8e9e7e;
-        box-shadow: 0 3px 8px rgba(68, 57, 42, 0.16);
-      }
-      #capy-bottom-nav .nav-icon {
-        display: block;
-        font-family: Arial, sans-serif;
-        font-size: 21px;
-        line-height: 1;
-      }
-      body > nav:not(#capy-bottom-nav),
-      body > footer {
-        display: none !important;
-      }
-      @media (max-width: 520px) {
-        body {
-          padding-bottom: 96px !important;
-        }
-        #capy-bottom-nav {
-          width: calc(100% - 16px) !important;
-          bottom: max(8px, env(safe-area-inset-bottom)) !important;
-          min-height: 66px;
-          padding: 6px 5px;
-          border-radius: 20px;
-        }
-        #capy-bottom-nav a {
-          min-height: 52px;
-          font-size: 9px;
-          gap: 4px;
-        }
-        #capy-bottom-nav .nav-icon {
-          font-size: 19px;
+        .navbar a {
+          font-size: 13px;
         }
       }
     </style>
@@ -312,7 +286,7 @@
         </p>
 
         <div class="sumber">
-          <div class="judul">SUMBER</div>
+          <h2>SUMBER</h2>
           <ul>
             <li>
               <b>EDUPSI.ID</b><br />Belajar Tanpa Beban, Strategi Mengelola
@@ -334,48 +308,13 @@
       <a href="index.html#contact">CONTACT</a>
     </footer>
 
-    <nav id="capy-bottom-nav" aria-label="Navigasi utama">
-      <a href="index.html#home" data-page="home"
-        ><span class="nav-icon">⌂</span><span>Home</span></a
-      >
-      <a href="akademik.html" data-page="akademik"
-        ><span class="nav-icon">✎</span><span>Akademik</span></a
-      >
-      <a href="artikel.html" data-page="artikel"
-        ><span class="nav-icon">▤</span><span>Artikel</span></a
-      >
-      <a href="chat.html" data-page="chat"
-        ><span class="nav-icon">♡</span><span>Chat</span></a
-      >
-      <a href="hub.html" data-page="hub"
-        ><span class="nav-icon">✿</span><span>Hub</span></a
-      >
-      <a href="kontak.html" data-page="contact"
-        ><span class="nav-icon">✉</span><span>Contact</span></a
-      >
-    </nav>
-
-    <script>
-      (() => {
-        const file = (
-          location.pathname.split("/").pop() || "index.html"
-        ).toLowerCase();
-        let page = "home";
-        if (file === "akademik.html") page = "akademik";
-        else if (file === "artikel.html") page = "artikel";
-        else if (file === "chat.html") page = "chat";
-        else if (file === "hub.html" || file.startsWith("interactivehub"))
-          page = "hub";
-        else if (file === "kontak.html" || file === "contact.html")
-          page = "contact";
-        const active = document.querySelector(
-          '#capy-bottom-nav [data-page="' + page + '"]',
-        );
-        if (active) {
-          active.classList.add("active");
-          active.setAttribute("aria-current", "page");
-        }
-      })();
-    </script>
+    <div class="navbar">
+      <a href="index.html#home">⌂<span>Home</span></a>
+      <a href="akademik.html" class="active">✎<span>Akademik</span></a>
+      <a href="artikel.html">▤<span>Artikel</span></a>
+      <a href="chat.html">♡<span>Chat</span></a>
+      <a href="hub.html">✿<span>Hub</span></a>
+      <a href="kontak.html">✉<span>Contact</span></a>
+    </div>
   </body>
 </html>
