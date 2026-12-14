@@ -328,6 +328,94 @@
         }
       }
     </style>
+
+    <style>
+      /* Navigasi bawah bersama untuk seluruh halaman Capy Haven */
+      body {
+        padding-bottom: 104px !important;
+      }
+      #capy-bottom-nav {
+        position: fixed !important;
+        left: 50% !important;
+        bottom: max(12px, env(safe-area-inset-bottom)) !important;
+        transform: translateX(-50%) !important;
+        z-index: 999999 !important;
+        width: min(760px, calc(100% - 24px)) !important;
+        min-height: 72px;
+        display: grid !important;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        align-items: center;
+        gap: 2px;
+        padding: 8px 10px;
+        background: rgba(255, 250, 239, 0.96);
+        border: 1px solid rgba(142, 158, 126, 0.45);
+        border-radius: 24px;
+        box-shadow: 0 5px 24px rgba(68, 57, 42, 0.22);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        font-family: "Pavanam", "Paytone One", Arial, sans-serif;
+      }
+      #capy-bottom-nav a {
+        min-width: 0;
+        min-height: 54px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 5px 2px;
+        border-radius: 16px;
+        color: #7b8065;
+        text-decoration: none !important;
+        font-size: 11px;
+        line-height: 1.1;
+        font-weight: 700;
+        white-space: nowrap;
+        transition:
+          background 0.18s ease,
+          color 0.18s ease,
+          transform 0.18s ease;
+      }
+      #capy-bottom-nav a:hover {
+        background: #f1e6d3;
+        transform: translateY(-2px);
+      }
+      #capy-bottom-nav a.active {
+        color: #fffaf0;
+        background: #8e9e7e;
+        box-shadow: 0 3px 8px rgba(68, 57, 42, 0.16);
+      }
+      #capy-bottom-nav .nav-icon {
+        display: block;
+        font-family: Arial, sans-serif;
+        font-size: 21px;
+        line-height: 1;
+      }
+      body > nav:not(#capy-bottom-nav),
+      body > footer {
+        display: none !important;
+      }
+      @media (max-width: 520px) {
+        body {
+          padding-bottom: 96px !important;
+        }
+        #capy-bottom-nav {
+          width: calc(100% - 16px) !important;
+          bottom: max(8px, env(safe-area-inset-bottom)) !important;
+          min-height: 66px;
+          padding: 6px 5px;
+          border-radius: 20px;
+        }
+        #capy-bottom-nav a {
+          min-height: 52px;
+          font-size: 9px;
+          gap: 4px;
+        }
+        #capy-bottom-nav .nav-icon {
+          font-size: 19px;
+        }
+      }
+    </style>
   </head>
   <body>
     <header>
@@ -471,5 +559,49 @@
       <a href="#interact" id="interact">INTERACT HUB</a>
       <a href="#contact" id="contact">CONTACT</a>
     </footer>
+
+    <nav id="capy-bottom-nav" aria-label="Navigasi utama">
+      <a href="index.html#home" data-page="home"
+        ><span class="nav-icon">⌂</span><span>Home</span></a
+      >
+      <a href="akademik.html" data-page="akademik"
+        ><span class="nav-icon">✎</span><span>Akademik</span></a
+      >
+      <a href="artikel.html" data-page="artikel"
+        ><span class="nav-icon">▤</span><span>Artikel</span></a
+      >
+      <a href="chat.html" data-page="chat"
+        ><span class="nav-icon">♡</span><span>Chat</span></a
+      >
+      <a href="hub.html" data-page="hub"
+        ><span class="nav-icon">✿</span><span>Hub</span></a
+      >
+      <a href="kontak.html" data-page="contact"
+        ><span class="nav-icon">✉</span><span>Contact</span></a
+      >
+    </nav>
+
+    <script>
+      (() => {
+        const file = (
+          location.pathname.split("/").pop() || "index.html"
+        ).toLowerCase();
+        let page = "home";
+        if (file === "akademik.html") page = "akademik";
+        else if (file === "artikel.html") page = "artikel";
+        else if (file === "chat.html") page = "chat";
+        else if (file === "hub.html" || file.startsWith("interactivehub"))
+          page = "hub";
+        else if (file === "kontak.html" || file === "contact.html")
+          page = "contact";
+        const active = document.querySelector(
+          '#capy-bottom-nav [data-page="' + page + '"]',
+        );
+        if (active) {
+          active.classList.add("active");
+          active.setAttribute("aria-current", "page");
+        }
+      })();
+    </script>
   </body>
 </html>
