@@ -209,6 +209,22 @@
           font-size: 13px;
         }
       }
+      /* navbar bawah: 4 menu dengan ikon */
+      .navbar a img {
+        display: block;
+        width: 32px;
+        height: 32px;
+        margin: 0 auto 2px;
+        object-fit: contain;
+      }
+      .navbar a span {
+        font-size: clamp(10px, 2.8vw, 13px);
+        font-weight: bold;
+      }
+      .navbar a.active {
+        background: #dce5bc;
+        color: #5f6650;
+      }
     </style>
   </head>
   <body>
@@ -309,12 +325,18 @@
     </footer>
 
     <div class="navbar">
-      <a href="index.html#home">⌂<span>Home</span></a>
-      <a href="akademik.html" class="active">✎<span>Akademik</span></a>
-      <a href="artikel.html">▤<span>Artikel</span></a>
-      <a href="chat.html">♡<span>Chat</span></a>
-      <a href="hub.html">✿<span>Hub</span></a>
-      <a href="kontak.html">✉<span>Contact</span></a>
+      <a href="index.html#home"
+        ><img src="gambar/ikon-home.png" alt="" /><span>Home</span></a
+      >
+      <a href="chat.html"
+        ><img src="gambar/ikon-chat.png" alt="" /><span>Chat with Capy</span></a
+      >
+      <a href="hub.html"
+        ><img src="gambar/ikon-hub.png" alt="" /><span>Interact Hub</span></a
+      >
+      <a href="kontak.html"
+        ><img src="gambar/ikon-contact.png" alt="" /><span>Contact Us</span></a
+      >
     </div>
   </body>
 </html>
