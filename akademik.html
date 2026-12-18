@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Beban Belajar dan Tekanan Masa Depan</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Nunito&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Nunito&family=Paytone+One&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -32,6 +32,11 @@
 
       .header img {
         height: 60px;
+      }
+
+      .header a {
+        display: inline-flex;
+        align-items: center;
       }
 
       .container {
@@ -106,41 +111,75 @@
 
       .navbar {
         position: fixed;
-        bottom: 10px;
-        left: 0;
-        right: 0;
-        display: flex;
-        width: 92%;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
         max-width: 700px;
-        margin: 0 auto;
-        padding: 8px;
-        border: 1px solid #ccc;
+        display: flex;
+        padding: 10px;
+        background: #fffaf0;
+        border: 1px solid #ccd1c0;
         border-radius: 20px;
-        background-color: #fffaef;
         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        z-index: 10;
       }
 
       .navbar a {
         flex: 1;
+        text-align: center;
         padding: 6px 0;
         border-radius: 12px;
         color: #7b8065;
+        text-decoration: none;
         font-family: Arial, sans-serif;
-        font-size: 18px;
+        font-size: 15px;
         font-weight: bold;
-        text-align: center;
+      }
+
+      .navbar a img {
+        display: block;
+        width: 32px;
+        height: 32px;
+        margin: 0 auto 2px;
+        object-fit: contain;
+      }
+
+      .navbar a span {
+        display: block;
+        font-size: clamp(10px, 2.8vw, 13px);
+        font-weight: bold;
+      }
+
+      .navbar a.active {
+        background: #dce5bc;
+        color: #5f6650;
+      }
+
+      /* footer */
+      .site-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px 40px;
+        width: 90%;
+        max-width: 900px;
+        margin: 40px auto 20px;
+        padding: 25px 35px;
+        background: #8e9e7e;
+        border-radius: 60px;
+      }
+
+      .site-footer a {
+        color: #effae4;
+        font-family: "Paytone One", Arial, sans-serif;
+        font-size: 18px;
         text-decoration: none;
       }
 
-      .navbar span {
-        display: block;
-        font-size: 11px;
-        font-weight: normal;
-      }
-
-      .navbar .active {
-        background-color: #8e9e7e;
-        color: #fffaf0;
+      .site-footer a:hover,
+      .site-footer a.active {
+        text-decoration: underline;
       }
 
       /* biar di HP gak berantakan */
@@ -158,30 +197,20 @@
         body {
           font-size: 16px;
         }
-      }
-
-      /* navbar bawah: 4 menu dengan ikon */
-      .navbar a img {
-        display: block;
-        width: 32px;
-        height: 32px;
-        margin: 0 auto 2px;
-        object-fit: contain;
-      }
-      .navbar a span {
-        font-size: clamp(10px, 2.8vw, 13px);
-        font-weight: bold;
-      }
-      .navbar a.active {
-        background: #dce5bc;
-        color: #5f6650;
+        .navbar a {
+          font-size: 12px;
+        }
       }
     </style>
   </head>
   <body>
     <div class="header">
-      <img src="gambar/bintang.png" alt="" />
-      <img src="gambar/logo.png" alt="Capy Haven" />
+      <a href="index.html" aria-label="Kembali ke Beranda">
+        <img src="gambar/bintang.png" alt="Kembali ke Beranda" />
+      </a>
+      <a href="index.html" aria-label="Beranda Capy Haven">
+        <img src="gambar/logo.png" alt="Capy Haven" />
+      </a>
     </div>
 
     <div class="container">
@@ -265,8 +294,15 @@
       </div>
     </div>
 
+    <footer class="site-footer">
+      <a href="index.html" class="active">HOME</a>
+      <a href="chat.html">CHAT WITH CAPY</a>
+      <a href="hub.html">INTERACT HUB</a>
+      <a href="kontak.html">CONTACT US</a>
+    </footer>
+
     <div class="navbar">
-      <a href="index.html#home"
+      <a href="index.html" class="active"
         ><img src="gambar/ikon-home.png" alt="" /><span>Home</span></a
       >
       <a href="chat.html"

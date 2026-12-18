@@ -22,6 +22,8 @@
       }
 
       body {
+        padding-bottom: 100px;
+        background: #cfe8a9;
         font-family: "Jua", sans-serif;
       }
 
@@ -49,6 +51,13 @@
         gap: 6px;
         padding: 6px 14px;
         background: #dde7be;
+      }
+
+      .header-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
       }
 
       .header-bintang {
@@ -144,52 +153,78 @@
         width: min(54%, 42vh);
       }
 
-      /* ===== Navbar pil di bawah ===== */
+      /* ===== Navbar bawah ===== */
       .navbar {
-        position: absolute;
-        bottom: 14px;
+        position: fixed;
+        bottom: 12px;
         left: 50%;
         transform: translateX(-50%);
-        width: min(92%, 640px);
+        width: 90%;
+        max-width: 700px;
         display: flex;
-        justify-content: space-between;
-        align-items: stretch;
-        gap: 4px;
-        padding: 6px;
-        background: #8c9c7b;
-        border-radius: 999px;
+        padding: 10px;
+        background: #fffaf0;
+        border: 1px solid #ccd1c0;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        z-index: 10;
       }
 
       .navbar a {
         flex: 1;
-        display: flex;
-        flex-direction: column; /* ikon di atas, teks di bawah */
-        align-items: center;
-        justify-content: center;
-        gap: 3px;
-        padding: 8px 4px;
-        border-radius: 999px;
-        font-family: "Paytone One", sans-serif;
-        font-size: clamp(8px, 2.2vw, 13px);
-        text-transform: uppercase;
         text-align: center;
+        padding: 6px 0;
+        border-radius: 12px;
+        color: #7b8065;
         text-decoration: none;
-        color: #ffffff;
+        font-family: Arial, sans-serif;
+        font-size: 15px;
+        font-weight: bold;
       }
 
       .navbar a img {
-        width: 22px;
-        height: 22px;
+        display: block;
+        width: 32px;
+        height: 32px;
+        margin: 0 auto 2px;
         object-fit: contain;
       }
 
-      /* menu yang sedang aktif */
-      .navbar a.active {
-        background: rgba(255, 255, 255, 0.28);
+      .navbar a span {
+        display: block;
+        font-size: clamp(10px, 2.8vw, 13px);
+        font-weight: bold;
       }
 
-      .navbar a:hover {
-        background: rgba(255, 255, 255, 0.18);
+      .navbar a.active {
+        background: #dce5bc;
+        color: #5f6650;
+      }
+
+      /* ===== Footer ===== */
+      .site-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px 40px;
+        width: 90%;
+        max-width: 900px;
+        margin: 40px auto 20px;
+        padding: 25px 35px;
+        background: #8e9e7e;
+        border-radius: 60px;
+      }
+
+      .site-footer a {
+        color: #effae4;
+        font-family: "Paytone One", Arial, sans-serif;
+        font-size: 18px;
+        text-decoration: none;
+      }
+
+      .site-footer a:hover,
+      .site-footer a.active {
+        text-decoration: underline;
       }
 
       /* ===== Layar besar ===== */
@@ -205,11 +240,11 @@
         .header-tanda {
           font-size: 34px;
         }
+      }
 
-        /* di layar besar ikon dan teks sejajar */
+      @media (max-width: 700px) {
         .navbar a {
-          flex-direction: row;
-          gap: 8px;
+          font-size: 12px;
         }
       }
 
@@ -231,12 +266,18 @@
     <div class="halaman">
       <!-- Bagian atas -->
       <header class="header">
-        <img
-          class="header-bintang"
-          src="gambar/bintang.png"
-          alt="Logo bintang"
-        />
-        <span class="header-tanda">&gt;</span>
+        <a
+          class="header-back"
+          href="hub.html"
+          aria-label="Kembali ke Interactive Hub"
+        >
+          <img
+            class="header-bintang"
+            src="gambar/bintang.png"
+            alt="Kembali ke Interactive Hub"
+          />
+          <span class="header-tanda">&gt;</span>
+        </a>
       </header>
 
       <!-- Empat kutipan di atas awan -->
@@ -266,22 +307,29 @@
 
       <!-- Kapibara di tengah bawah -->
       <img class="kapibara" src="gambar/kapibara.png" alt="Kapibara lucu" />
+    </div>
 
-      <!-- Navbar di dasar halaman -->
-      <div class="navbar">
-        <a href="index.html#home"
-          ><img src="gambar/ikon-home.png" alt="" /><span>Home</span></a
-        >
-        <a href="chat.html" class="active"
-          ><img src="gambar/ikon-chat.png" alt="" /><span>Chat with Capy</span></a
-        >
-        <a href="hub.html"
-          ><img src="gambar/ikon-hub.png" alt="" /><span>Interact Hub</span></a
-        >
-        <a href="kontak.html"
-          ><img src="gambar/ikon-contact.png" alt="" /><span>Contact Us</span></a
-        >
-      </div>
+    <footer class="site-footer">
+      <a href="index.html">HOME</a>
+      <a href="chat.html">CHAT WITH CAPY</a>
+      <a href="hub.html" class="active">INTERACT HUB</a>
+      <a href="kontak.html">CONTACT US</a>
+    </footer>
+
+    <!-- Navbar di dasar halaman -->
+    <div class="navbar">
+      <a href="index.html"
+        ><img src="gambar/ikon-home.png" alt="" /><span>Home</span></a
+      >
+      <a href="chat.html"
+        ><img src="gambar/ikon-chat.png" alt="" /><span>Chat with Capy</span></a
+      >
+      <a href="hub.html" class="active"
+        ><img src="gambar/ikon-hub.png" alt="" /><span>Interact Hub</span></a
+      >
+      <a href="kontak.html"
+        ><img src="gambar/ikon-contact.png" alt="" /><span>Contact Us</span></a
+      >
     </div>
   </body>
 </html>

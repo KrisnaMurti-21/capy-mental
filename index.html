@@ -360,7 +360,7 @@
         font-size: 44px;
       }
 
-      /* navbar bawah */
+      /* navbar bawah: 4 menu dengan ikon */
       .navbar {
         position: fixed;
         bottom: 12px;
@@ -389,15 +389,49 @@
         font-weight: bold;
       }
 
+      .navbar a img {
+        display: block;
+        width: 32px;
+        height: 32px;
+        margin: 0 auto 2px;
+        object-fit: contain;
+      }
+
       .navbar a span {
         display: block;
-        font-size: 11px;
-        font-weight: normal;
+        font-size: clamp(10px, 2.8vw, 13px);
+        font-weight: bold;
       }
 
       .navbar a.active {
+        background: #dce5bc;
+        color: #5f6650;
+      }
+
+      /* footer */
+      .site-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px 40px;
+        width: 90%;
+        max-width: 900px;
+        margin: 40px auto 20px;
+        padding: 25px 35px;
         background: #8e9e7e;
-        color: #fffaf0;
+        border-radius: 60px;
+      }
+
+      .site-footer a {
+        color: #effae4;
+        font-family: "Paytone One", Arial, sans-serif;
+        font-size: 18px;
+        text-decoration: none;
+      }
+
+      .site-footer a:hover,
+      .site-footer a.active {
+        text-decoration: underline;
       }
 
       /* buat HP */
@@ -578,22 +612,6 @@
         background: #ffecd9;
         pointer-events: none;
       }
-      /* navbar bawah: 4 menu dengan ikon */
-      .navbar a img {
-        display: block;
-        width: 32px;
-        height: 32px;
-        margin: 0 auto 2px;
-        object-fit: contain;
-      }
-      .navbar a span {
-        font-size: clamp(10px, 2.8vw, 13px);
-        font-weight: bold;
-      }
-      .navbar a.active {
-        background: #dce5bc;
-        color: #5f6650;
-      }
     </style>
   </head>
   <body>
@@ -689,7 +707,7 @@
             AKADEMIK <img src="gambar/bintang.png" alt="" />
           </div>
         </a>
-        <a class="topik" href="lingkungan.html">
+        <a class="topik" href="#gangguan">
           <div class="kartu-gambar">
             <img src="gambar/lingkungan.png" alt="" />
           </div>
@@ -697,7 +715,7 @@
             LINGKUNGAN <img src="gambar/bintang.png" alt="" />
           </div>
         </a>
-        <a class="topik" href="kesehatan.html">
+        <a class="topik" href="#gangguan">
           <div class="kartu-gambar">
             <img src="gambar/kesehatan.png" alt="" />
           </div>
@@ -708,7 +726,7 @@
       </div>
     </div>
 
-    <div class="gangguan-area">
+    <div class="gangguan-area" id="gangguan">
       <h2 class="gangguan">GANGGUAN HAL<br />DI SEKITAR KITA</h2>
       <!-- GAMBAR TIDUR + TITIK INTERAKTIF -->
       <div class="area-tidur">
@@ -781,8 +799,15 @@
       </div>
     </div>
 
+    <footer class="site-footer">
+      <a href="index.html" class="active">HOME</a>
+      <a href="chat.html">CHAT WITH CAPY</a>
+      <a href="hub.html">INTERACT HUB</a>
+      <a href="kontak.html">CONTACT US</a>
+    </footer>
+
     <div class="navbar">
-      <a href="index.html#home" class="active"
+      <a href="index.html" class="active"
         ><img src="gambar/ikon-home.png" alt="" /><span>Home</span></a
       >
       <a href="chat.html"

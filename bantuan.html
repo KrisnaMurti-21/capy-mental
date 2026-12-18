@@ -272,6 +272,32 @@
         color: #5f6650;
       }
 
+      /* Footer */
+      .site-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px 40px;
+        width: 90%;
+        max-width: 900px;
+        margin: 40px auto 20px;
+        padding: 25px 35px;
+        background: #8e9e7e;
+        border-radius: 60px;
+      }
+
+      .site-footer a {
+        color: #effae4;
+        font-family: "Paytone One", Arial, sans-serif;
+        font-size: 18px;
+        text-decoration: none;
+      }
+
+      .site-footer a:hover,
+      .site-footer a.active {
+        text-decoration: underline;
+      }
+
       /* Tampilan tablet */
       @media (max-width: 768px) {
         .challenge {
@@ -382,8 +408,8 @@
   <body id="home">
     <!-- Bagian atas -->
     <header class="header">
-      <a class="logo" href="index.html" aria-label="Home">
-        <img src="gambar/bintang.png" alt="Capybara" />
+      <a class="logo" href="hub.html" aria-label="Kembali ke Interactive Hub">
+        <img src="gambar/bintang.png" alt="Kembali ke Interactive Hub" />
         <span>&gt;</span>
       </a>
     </header>
@@ -392,9 +418,9 @@
     <main class="container" id="challenge">
       <section class="challenge">
         <div class="judul">
-          <img class="capy-kiri" src="gambar/capy.png" alt="" />
+          <img class="capy-kiri" src="gambar/capy-kepala.png" alt="" />
           <h1>Today's Little Challenge</h1>
-          <img class="capy-kanan" src="gambar/capy.png" alt="" />
+          <img class="capy-kanan" src="gambar/capy-kepala.png" alt="" />
         </div>
 
         <p class="deskripsi">
@@ -443,15 +469,22 @@
       </section>
     </main>
 
+    <footer class="site-footer">
+      <a href="index.html">HOME</a>
+      <a href="chat.html">CHAT WITH CAPY</a>
+      <a href="hub.html" class="active">INTERACT HUB</a>
+      <a href="kontak.html">CONTACT US</a>
+    </footer>
+
     <!-- Navbar bawah, sama dengan halaman Interactive Hub -->
     <nav class="navbar" aria-label="Main menu">
-      <a href="index.html#home"
+      <a href="index.html"
         ><img src="gambar/ikon-home.png" alt="" /><span>Home</span></a
       >
       <a href="chat.html"
         ><img src="gambar/ikon-chat.png" alt="" /><span>Chat with Capy</span></a
       >
-      <a href="hub.html"
+      <a href="hub.html" class="active"
         ><img src="gambar/ikon-hub.png" alt="" /><span>Interact Hub</span></a
       >
       <a href="kontak.html"
