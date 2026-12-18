@@ -90,14 +90,29 @@
         width: 100%;
       }
 
-      .gambar .capy {
-        position: absolute;
-      }
-
-      /* kartu 1 */
+      /* kartu 1: My Actions Today */
       .kartu-aksi {
         background: #f1e1c7;
         box-shadow: 14px 14px 0 #d2be9f;
+        padding: 40px 3% 30px;
+      }
+
+      .kartu-aksi .gambar {
+        flex: 0 0 42%;
+        width: 42%;
+        overflow: visible;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+      }
+
+      .kartu-aksi .gambar > img.capy {
+        position: static;
+        width: 120%;
+        max-width: none;
+        height: auto;
+        margin-right: -4%;
+        margin-bottom: -4%;
       }
 
       .daftar {
@@ -126,13 +141,37 @@
         flex-shrink: 0;
       }
 
-      .kartu-aksi .capy {
-        left: 1.91%;
-        top: 48.34%;
-        width: 80.77%;
+      /* kartu 2 dan 3: gambar menempel ke tepi kartu */
+      .kartu-kata,
+      .kartu-bantuan {
+        padding: 0 0 0 3%;
+        overflow: hidden;
+        align-items: stretch;
       }
 
-      /* kartu 2 */
+      .kartu-kata .teks,
+      .kartu-bantuan .teks {
+        align-self: center;
+        padding: 40px 0 30px;
+      }
+
+      .kartu-kata .gambar,
+      .kartu-bantuan .gambar {
+        flex: 0 0 42%;
+        width: 42%;
+        align-self: stretch;
+      }
+
+      .kartu-kata .gambar > img,
+      .kartu-bantuan .gambar > img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: right bottom;
+        transform: scale(1.08);
+        transform-origin: right bottom;
+      }
+
       .kartu-kata {
         background: #fce3df;
         margin-right: -2%;
@@ -141,25 +180,12 @@
         border-right: 0;
       }
 
-      .kartu-kata .gambar {
-        overflow: visible;
-      }
-
-      .kartu-kata .capy {
-        left: 27.71%;
-        top: 6.06%;
-        width: 85.72%;
-      }
-
-      /* kartu 3 */
       .kartu-bantuan {
         background: #e0dec8;
       }
 
-      .kartu-bantuan .capy {
-        left: 24.04%;
-        top: 5.86%;
-        width: 75.82%;
+      .kartu-bantuan .gambar > img {
+        transform: scale(1.14);
       }
 
       .tombol {
@@ -203,51 +229,140 @@
         font-weight: bold;
       }
 
+      .navbar a img {
+        display: block;
+        width: 32px;
+        height: 32px;
+        margin: 0 auto 2px;
+        object-fit: contain;
+      }
+
       .navbar a span {
         display: block;
-        font-size: 11px;
-        font-weight: normal;
+        font-size: clamp(10px, 2.8vw, 13px);
+        font-weight: bold;
       }
 
       .navbar a.active {
-        background: #8e9e7e;
-        color: #fffaf0;
+        background: #dce5bc;
+        color: #5f6650;
       }
 
-      /* buat HP */
+      /* daftar bisa diklik */
+      .daftar label {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .daftar input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+      }
+
+      .daftar input:checked ~ .nama {
+        text-decoration: line-through;
+        text-decoration-thickness: 3px;
+        color: #888;
+      }
+
+      /* penanda saat dipilih lewat keyboard (Tab lalu Spasi) */
+      .daftar input:focus-visible ~ .nama {
+        outline: 3px solid #7b8a5b;
+        outline-offset: 4px;
+      }
+
+      /* lingkaran berlubang */
+      .daftar .warna {
+        border: 7px solid var(--warna);
+        background: transparent;
+        transition:
+          background-color 0.25s,
+          transform 0.15s;
+      }
+
+      /* lingkaran penuh setelah diklik */
+      .daftar input:checked ~ .warna {
+        background: var(--warna);
+        animation: pop 0.3s ease;
+      }
+
+      /* efek saat disentuh atau ditekan */
+      .daftar label:hover .warna {
+        transform: scale(1.08);
+      }
+
+      .daftar label:active .warna {
+        transform: scale(0.9);
+      }
+
+      @keyframes pop {
+        50% {
+          transform: scale(1.25);
+        }
+      }
+
+      /* buat HP: teks kiri, gambar kanan tetap berdampingan */
       @media (max-width: 700px) {
-        h2 {
-          font-size: 34px;
+        .kartu {
+          flex-wrap: nowrap;
+          gap: 10px;
+          padding: 20px 3%;
         }
 
-        .judul img {
-          width: 50px;
-        }
-
-        .teks p {
-          font-size: 22px;
-        }
-
-        .daftar {
-          font-size: 22px;
-        }
-
-        .warna {
-          width: 40px;
-          height: 40px;
-          margin-right: 15px;
-        }
-
-        .tombol {
-          font-size: 24px;
-        }
-
-        .kartu-kata {
-          border-width: 8px;
+        .teks {
+          min-width: 0;
         }
 
         .gambar {
-          width: 100%;
+          flex: 0 0 42%;
+          width: 42%;
+          min-width: 0;
+        }
+
+        .judul {
+          gap: 10px;
+        }
+
+        .judul img {
+          width: clamp(30px, 8vw, 50px);
+        }
+
+        h2 {
+          font-size: clamp(20px, 5.5vw, 34px);
+        }
+
+        .teks p {
+          margin: 8px 0 14px;
+          font-size: clamp(14px, 3.3vw, 22px);
+          line-height: 1.4;
+        }
+
+        .daftar {
+          padding: 12px 10px;
+          font-size: clamp(13px, 3.3vw, 22px);
+        }
+
+        .daftar li {
+          margin: 8px 0;
+        }
+
+        .warna,
+        .daftar .warna {
+          width: clamp(24px, 5.5vw, 40px);
+          height: clamp(24px, 5.5vw, 40px);
+          margin-right: 10px;
+          border-width: 4px;
+        }
+
+        .tombol {
+          padding: 8px 22px;
+          font-size: clamp(15px, 3.6vw, 24px);
         }
 
         .kartu-aksi {
@@ -256,28 +371,32 @@
 
         .kartu-kata {
           margin-right: 0;
-          border-right: 8px solid #fff;
+          border-width: 8px;
+        }
+
+        .kartu-aksi {
+          padding: 20px 3%;
+        }
+
+        .kartu-aksi .gambar > img.capy {
+          width: 110%;
+          margin-right: -3%;
+          margin-bottom: -3%;
+        }
+
+        .kartu-kata,
+        .kartu-bantuan {
+          padding: 0 0 0 3%;
+        }
+
+        .kartu-kata .teks,
+        .kartu-bantuan .teks {
+          padding: 20px 0;
         }
 
         .navbar a {
           font-size: 12px;
         }
-      }
-      /* navbar bawah: 4 menu dengan ikon */
-      .navbar a img {
-        display: block;
-        width: 32px;
-        height: 32px;
-        margin: 0 auto 2px;
-        object-fit: contain;
-      }
-      .navbar a span {
-        font-size: clamp(10px, 2.8vw, 13px);
-        font-weight: bold;
-      }
-      .navbar a.active {
-        background: #dce5bc;
-        color: #5f6650;
       }
     </style>
   </head>
@@ -298,25 +417,36 @@
           <p>Track your daily actions and celebrate your progress!</p>
           <ul class="daftar">
             <li>
-              <span class="warna" style="background: #1b4d25"></span>Drank
-              enough water
+              <label>
+                <input type="checkbox" />
+                <span class="warna" style="--warna: #1b4d25"></span>
+                <span class="nama">Drank enough water</span>
+              </label>
             </li>
             <li>
-              <span class="warna" style="background: #356429"></span>Took a
-              break
+              <label>
+                <input type="checkbox" />
+                <span class="warna" style="--warna: #356429"></span>
+                <span class="nama">Took a break</span>
+              </label>
             </li>
             <li>
-              <span class="warna" style="background: #6a9f4a"></span>Did
-              something enjoy
+              <label>
+                <input type="checkbox" />
+                <span class="warna" style="--warna: #6a9f4a"></span>
+                <span class="nama">Did something enjoyable</span>
+              </label>
             </li>
             <li>
-              <span class="warna" style="background: #6dbb26"></span>Be kind to
-              myself
+              <label>
+                <input type="checkbox" />
+                <span class="warna" style="--warna: #6dbb26"></span>
+                <span class="nama">Be kind to myself</span>
+              </label>
             </li>
           </ul>
         </div>
         <div class="gambar">
-          <img src="gambar/hub-aksi-bg.jpg" alt="You've got this!" />
           <img class="capy" src="gambar/hub-capy-aksi.png" alt="" />
         </div>
       </div>
@@ -331,12 +461,7 @@
           <a class="tombol" href="#">Read Now &rarr;</a>
         </div>
         <div class="gambar">
-          <img src="gambar/hub-kata-bg.jpg" alt="" />
-          <img
-            class="capy"
-            src="gambar/hub-capy-kata.png"
-            alt="Capy memeluk hati"
-          />
+          <img src="gambar/hub-kata-bg.png" alt="Capy memeluk hati" />
         </div>
       </div>
 
@@ -350,12 +475,7 @@
           <a class="tombol" href="#">Find Help &rarr;</a>
         </div>
         <div class="gambar">
-          <img src="gambar/hub-bantuan-bg.jpg" alt="" />
-          <img
-            class="capy"
-            src="gambar/hub-capy-bantuan.png"
-            alt="You're not alone"
-          />
+          <img src="gambar/hub-bantuan-bg.png" alt="You're not alone" />
         </div>
       </div>
     </div>
@@ -374,5 +494,27 @@
         ><img src="gambar/ikon-contact.png" alt="" /><span>Contact Us</span></a
       >
     </div>
+
+    <script>
+      const kotak = document.querySelectorAll(".daftar input");
+      const kunci = "aksi-" + new Date().toDateString();
+      let tersimpan = [];
+
+      try {
+        tersimpan = JSON.parse(localStorage.getItem(kunci) || "[]");
+      } catch (e) {
+        tersimpan = [];
+      }
+
+      kotak.forEach((item, i) => {
+        item.checked = tersimpan[i] === true;
+        item.addEventListener("change", () => {
+          const status = [...kotak].map((k) => k.checked);
+          try {
+            localStorage.setItem(kunci, JSON.stringify(status));
+          } catch (e) {}
+        });
+      });
+    </script>
   </body>
 </html>
